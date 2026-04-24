@@ -1,0 +1,10 @@
+{
+  "name": "FocusFlow Assistant",
+  "description": "A proactive, voice-enabled personal assistant that manages procrastination, tasks, habits, and creates documents using Gemini Live API.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

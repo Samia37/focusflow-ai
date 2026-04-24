@@ -1,0 +1,51 @@
+﻿
+> focus-flow-assistant@1.0.0 lint
+> eslint .
+
+
+C:\Users\Administrator\Documents\focusflow ai\components\LiveManager.tsx
+   72:53  error    Empty block statement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       no-empty
+   83:58  error    Empty block statement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       no-empty
+  412:9   error    There is no `cause` attached to the symptom error being thrown                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              preserve-caught-error
+  607:15  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Administrator\Documents\focusflow ai\components\LiveManager.tsx:607:15
+  605 |       
+  606 |       const userMsg: ChatMessage = {
+> 607 |           id: Date.now().toString(),
+      |               ^^^^^^^^^^ Cannot call impure function
+  608 |           role: 'user',
+  609 |           text: chatInput,
+  610 |           timestamp: new Date().toISOString()                                                                                                                                                                               react-hooks/purity
+  640:15  error    'config' is never reassigned. Use 'const' instead                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           prefer-const
+  664:20  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Administrator\Documents\focusflow ai\components\LiveManager.tsx:664:20
+  662 |
+  663 |           const modelMsg: ChatMessage = {
+> 664 |               id: (Date.now() + 1).toString(),
+      |                    ^^^^^^^^^^ Cannot call impure function
+  665 |               role: 'model',
+  666 |               text: response.text || "I didn't catch that.",
+  667 |               timestamp: new Date().toISOString()                                                                                                                       react-hooks/purity
+  673:20  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Administrator\Documents\focusflow ai\components\LiveManager.tsx:673:20
+  671 |           console.error("Chat error", e);
+  672 |           const errorMsg: ChatMessage = {
+> 673 |               id: (Date.now() + 1).toString(),
+      |                    ^^^^^^^^^^ Cannot call impure function
+  674 |               role: 'model',
+  675 |               text: `ΓÜá∩╕Å Error: ${e.message || "Something went wrong processing your request. Please check your internet or API key."}`,
+  676 |               timestamp: new Date().toISOString()  react-hooks/purity
+  710:6   warning  React Hook useEffect has a missing dependency: 'startWakeWordListener'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react-hooks/exhaustive-deps
+
+Γ£û 8 problems (7 errors, 1 warning)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
